@@ -5,6 +5,8 @@ from sqlmodel import Session, select
 from app.database import create_db_and_tables, get_session
 from app.models import Score, ScoreCreate, ScorePublic
 SessionDep = Annotated[Session, Depends(get_session)]
+from fastapi.middleware.cors import CORSMiddleware
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -12,6 +14,13 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(title="Incremental Fishing Leaderboard", lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # later, replace with your game's exact URL
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def health():
