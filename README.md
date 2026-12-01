@@ -4,7 +4,7 @@ Fishing Leaderboard API
 
 A REST API that stores and ranks player scores for my Godot game Incremental Fishing. The game sends a player's money total when they sell their catch, and anyone can fetch the top scores.
 
-Live API docs: https://YOUR-SERVICE.onrender.com/docs (hosted on a free plan, so the first request after a quiet period can take up to a minute while the server wakes up)
+Live API docs: https://fishing-leaderboard.onrender.com/docs (hosted on a free plan, so the first request after a quiet period can take up to a minute while the server wakes up)
 
 Built with Python 3.13, FastAPI, SQLModel and PostgreSQL, tested with pytest and GitHub Actions.
 
